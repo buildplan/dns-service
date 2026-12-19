@@ -1,5 +1,5 @@
 # === Build stage: Install dependencies and dumb-init ===
-FROM dhi.io/node:26.15.0-alpine3.24-dev@sha256:3257a5238babaf37ff7e84daf770d77ce6f0a29106fbc48a44a263ebf6685f70 AS builder
+FROM dhi.io/node:26.15.1-alpine3.24-dev@sha256:4c45b903efd2eea15777fb50dcccf3e88ccba706f9f829dd18e41b5e751ebd30 AS builder
 
 WORKDIR /usr/src/app
 
@@ -15,7 +15,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev && npm cache clean --force
 
 # === Final stage: Create minimal runtime image ===
-FROM dhi.io/node:26.15.0-alpine3.24@sha256:0ca3d0b6df7c59b6b3145673df12fde368efddc98a412f6ec515b97184409576
+FROM dhi.io/node:26.15.1-alpine3.24@sha256:31aed34013b55333701d80e22d2ec0c6a72c98ae55b8bf528985253cafa53edc
 
 ENV NODE_ENV=production
 ENV PATH=/app/node_modules/.bin:$PATH
